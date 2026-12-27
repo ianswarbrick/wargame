@@ -120,60 +120,11 @@ map_node_list[40].connect_list = [38,39,41]
 map_node_list[41].connect_list = [39,40]
 
 
-node_coords = (
-(    100, 100),  # Node 0
-(    300, 100),  # Node 1
-(    500, 100),  # Node 2
-(    200, 300),  # Node 3
-(    400, 300),  # Node 4
-(    600, 300),  # Node 5
-(    300, 450),  # Node 6
-(    500, 450),  # Node 7
-(    400, 600),  # Node 8
-(    400, 800),  # Node 9
-(    300, 900),  # Node 10
-(    500, 900),  # Node 11
-(   400, 1000),  # Node 12
-(    800, 100),  # Node 13
-(    1000, 100),  # Node 14
-(   1150, 300),  # Node 15
-(    800, 300),  # Node 16
-(   1000, 300),  # Node 17
-(   800, 500),  # Node 18
-(   1000, 500),  # Node 19
-(   800, 700),  # Node 20
-(   1000, 700),  # Node 21
-(   800, 900),  # Node 22
-(   1000, 900),  # Node 23
-(   800, 1100),  # Node 24
-(   1000, 1100),  # Node 25
-(   1300, 300),  # Node 26
-(   1500, 100),  # Node 27
-(   1700, 100),  # Node 28
-(   1900, 100),  # Node 29
-(   1500, 300),  # Node 30
-(   1300, 500),  # Node 31
-(   1500, 500),  # Node 32
-(   1700, 500),  # Node 33
-(   1900, 500),  # Node 34
-(   1200, 700),  # Node 35
-(   1350, 700),  # Node 36
-(   1500, 700),  # Node 37
-(   1500,900),  # Node 38
-(   1700,900),  # Node 39
-(   1500,1100),  # Node 40
-(   1700,1100)   # Node 41
-)    
+# Window size: change screen_width and everything scales with it.
+screen_width, screen_height = map_size(1800)
 
-for ii in range(0, TOTAL_NODES):
-    map_node_list[ii].x_coord = node_coords[ii][0]
-    map_node_list[ii].y_coord = node_coords[ii][1]
-
-    # assign random coordinates for now.
-
-    #map_node_list[ii].x_coord = random.randint(50,1800)
-    #map_node_list[ii].y_coord = random.randint(50,1100)
-
+# put each node's circle on its real place on the world map
+place_nodes(map_node_list, screen_width)
 
 
 # write some checking code here to test previous, make sure if one
@@ -227,8 +178,6 @@ if debug_mode:
 
 # initilize the screen
 pygame.init()
-screen_width = 2000
-screen_height = 1200
 screen = pygame.display.set_mode((screen_width, screen_height))
 pygame.display.set_caption("Risk Wargame")
 
@@ -240,10 +189,18 @@ pygame.display.set_caption("Risk Wargame")
 
 # draw the map
 
-draw_map(screen, map_node_list, players)
-pygame.display.flip()
+clock = pygame.time.Clock()
+running = True
+while running:
+    for event in pygame.event.get():
+        if event.type == pygame.QUIT:
+            running = False
 
-time.sleep(45)
+    draw_map(screen, map_node_list, players)
+    pygame.display.flip()
+    clock.tick(30)
+
+pygame.quit()
 
 # take turns per player
 # figure out points to start.
